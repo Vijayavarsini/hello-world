@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MoodVibe Journal Design System */
+
+@layer base {
+  :root {
+    /* Core Theme */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 142.1 76.2% 36.3%;
+    --radius: 1rem;
+
+    /* Mood-based Color Palettes */
+    --happy-primary: 45 100% 70%;
+    --happy-secondary: 35 100% 65%;
+    --happy-accent: 25 100% 60%;
+    --happy-glow: 50 100% 80%;
+
+    --calm-primary: 200 80% 70%;
+    --calm-secondary: 210 75% 60%;
+    --calm-accent: 220 85% 50%;
+    --calm-glow: 190 90% 80%;
+
+    --energetic-primary: 315 90% 75%;
+    --energetic-secondary: 330 95% 70%;
+    --energetic-accent: 345 100% 65%;
+    --energetic-glow: 300 100% 85%;
+
+    --melancholy-primary: 220 40% 60%;
+    --melancholy-secondary: 215 35% 50%;
+    --melancholy-accent: 210 30% 40%;
+    --melancholy-glow: 230 50% 70%;
+
+    --excited-primary: 280 90% 80%;
+    --excited-secondary: 295 85% 75%;
+    --excited-accent: 310 80% 70%;
+    --excited-glow: 265 95% 85%;
+
+    --peaceful-primary: 140 70% 65%;
+    --peaceful-secondary: 150 65% 55%;
+    --peaceful-accent: 160 60% 50%;
+    --peaceful-glow: 130 80% 75%;
+
+    /* Enhanced Gradients with Radial Effects */
+    --gradient-happy: radial-gradient(circle at 20% 80%, hsl(var(--happy-glow)), transparent 50%), 
+                     radial-gradient(circle at 80% 20%, hsl(var(--happy-primary)), transparent 50%), 
+                     linear-gradient(135deg, hsl(var(--happy-primary)), hsl(var(--happy-secondary)), hsl(var(--happy-accent)));
+    
+    --gradient-calm: radial-gradient(circle at 30% 70%, hsl(var(--calm-glow)), transparent 60%), 
+                    radial-gradient(circle at 70% 30%, hsl(var(--calm-primary)), transparent 50%), 
+                    linear-gradient(120deg, hsl(var(--calm-primary)), hsl(var(--calm-secondary)), hsl(var(--calm-accent)));
+    
+    --gradient-energetic: radial-gradient(circle at 50% 50%, hsl(var(--energetic-glow)), transparent 40%), 
+                         radial-gradient(circle at 20% 20%, hsl(var(--energetic-primary)), transparent 60%), 
+                         linear-gradient(45deg, hsl(var(--energetic-primary)), hsl(var(--energetic-secondary)), hsl(var(--energetic-accent)));
+    
+    --gradient-melancholy: radial-gradient(circle at 70% 80%, hsl(var(--melancholy-glow)), transparent 70%), 
+                          linear-gradient(180deg, hsl(var(--melancholy-primary)), hsl(var(--melancholy-secondary)), hsl(var(--melancholy-accent)));
+    
+    --gradient-excited: radial-gradient(circle at 40% 60%, hsl(var(--excited-glow)), transparent 50%), 
+                       radial-gradient(circle at 60% 40%, hsl(var(--excited-primary)), transparent 60%), 
+                       linear-gradient(60deg, hsl(var(--excited-primary)), hsl(var(--excited-secondary)), hsl(var(--excited-accent)));
+    
+    --gradient-peaceful: radial-gradient(circle at 60% 70%, hsl(var(--peaceful-glow)), transparent 65%), 
+                        radial-gradient(circle at 40% 30%, hsl(var(--peaceful-primary)), transparent 55%), 
+                        linear-gradient(150deg, hsl(var(--peaceful-primary)), hsl(var(--peaceful-secondary)), hsl(var(--peaceful-accent)));
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Inter',sans-serif];
+  }
+}
+
+@layer components {
+  /* Mood Background Animations */
+  .mood-bg {
+    @apply fixed inset-0 -z-10;
+    transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    background-size: 200% 200%;
+  }
+
+  .mood-bg-happy {
+    background: var(--gradient-happy);
+    animation: float-happy 6s ease-in-out infinite, gradient-shift-happy 8s ease-in-out infinite;
+  }
+
+  .mood-bg-calm {
+    background: var(--gradient-calm);
+    animation: wave-calm 10s ease-in-out infinite, gradient-shift-calm 12s ease-in-out infinite;
+  }
+
+  .mood-bg-energetic {
+    background: var(--gradient-energetic);
+    animation: pulse-energetic 2s ease-in-out infinite, gradient-shift-energetic 4s ease-in-out infinite;
+  }
+
+  .mood-bg-melancholy {
+    background: var(--gradient-melancholy);
+    animation: drift-melancholy 14s ease-in-out infinite, gradient-shift-melancholy 10s ease-in-out infinite;
+  }
+
+  .mood-bg-excited {
+    background: var(--gradient-excited);
+    animation: bounce-excited 3s ease-in-out infinite, gradient-shift-excited 5s ease-in-out infinite;
+  }
+
+  .mood-bg-peaceful {
+    background: var(--gradient-peaceful);
+    animation: breathe-peaceful 8s ease-in-out infinite, gradient-shift-peaceful 15s ease-in-out infinite;
+  }
+
+  /* Particle Effects */
+  .particles {
+    @apply absolute inset-0 overflow-hidden pointer-events-none;
+  }
+
+  .particle {
+    @apply absolute rounded-full opacity-60;
+    animation: float-particle 15s linear infinite;
+  }
+
+  /* Mood Cards */
+  .mood-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md p-6 cursor-pointer;
+    @apply transform transition-all duration-300 hover:scale-105 hover:bg-white/15;
+  }
+
+  .mood-card-selected {
+    @apply ring-2 ring-white/50 bg-white/20;
+  }
+
+  /* Glass Effect */
+  .glass-card {
+    @apply rounded-3xl border border-white/20 bg-white/10 backdrop-blur-xl shadow-2xl;
+  }
+
+  /* Floating Animation */
+  .float-element {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .backdrop-blur-strong {
+    backdrop-filter: blur(20px);
+  }
+}
+
+/* Enhanced Keyframe Animations */
+@keyframes float-happy {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+  25% { transform: translateY(-15px) rotate(1deg) scale(1.01); }
+  50% { transform: translateY(-25px) rotate(2deg) scale(1.02); }
+  75% { transform: translateY(-15px) rotate(1deg) scale(1.01); }
+}
+
+@keyframes wave-calm {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  25% { transform: translateX(-8px) translateY(-5px); }
+  50% { transform: translateX(0px) translateY(-10px); }
+  75% { transform: translateX(8px) translateY(-5px); }
+}
+
+@keyframes pulse-energetic {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.03) rotate(1deg); }
+  50% { transform: scale(1.05) rotate(0deg); }
+  75% { transform: scale(1.03) rotate(-1deg); }
+}
+
+@keyframes drift-melancholy {
+  0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+  20% { transform: translateY(-10px) translateX(-3px) scale(0.99); }
+  40% { transform: translateY(-5px) translateX(5px) scale(1.01); }
+  60% { transform: translateY(10px) translateX(-2px) scale(0.98); }
+  80% { transform: translateY(5px) translateX(3px) scale(1.02); }
+}
+
+@keyframes bounce-excited {
+  0%, 100% { transform: translateY(0px) scale(1) rotate(0deg); }
+  25% { transform: translateY(-20px) scale(1.02) rotate(2deg); }
+  50% { transform: translateY(-35px) scale(1.04) rotate(0deg); }
+  75% { transform: translateY(-15px) scale(1.01) rotate(-1deg); }
+}
+
+@keyframes breathe-peaceful {
+  0%, 100% { transform: scale(1) translateY(0px); opacity: 0.9; }
+  33% { transform: scale(1.01) translateY(-5px); opacity: 1; }
+  66% { transform: scale(1.02) translateY(-8px); opacity: 0.95; }
+}
+
+/* Gradient Shift Animations */
+@keyframes gradient-shift-happy {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes gradient-shift-calm {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+
+@keyframes gradient-shift-energetic {
+  0%, 100% { background-position: 0% 50%; }
+  25% { background-position: 50% 0%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 100%; }
+}
+
+@keyframes gradient-shift-melancholy {
+  0%, 100% { background-position: 0% 20%; }
+  50% { background-position: 100% 80%; }
+}
+
+@keyframes gradient-shift-excited {
+  0%, 100% { background-position: 0% 0%; }
+  33% { background-position: 100% 0%; }
+  66% { background-position: 100% 100%; }
+}
+
+@keyframes gradient-shift-peaceful {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
